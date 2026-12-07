@@ -3,6 +3,7 @@ const scheduleEl = $('#schedule');
 let currentUser = null;
 let users = [];
 let days = [];
+let selectedMemberName = null;
 
 async function api(url, options = {}) {
   const response = await fetch(url, { headers: { 'Content-Type': 'application/json' }, ...options });
@@ -29,7 +30,7 @@ function allAvailabilityNames() {
 
 function chips(names) {
   if (!names.length) return '<span class="empty">없음</span>';
-  return names.map(name => `<span class="name-chip">${escapeHtml(name)}</span>`).join('');
+  return names.map(name => `<button class="name-chip${selectedMemberName === name ? ' active-member' : ''}" type="button" data-member="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join('');
 }
 
 function escapeHtml(value) {
@@ -42,11 +43,14 @@ function renderSchedule() {
   const slots = timeSlots();
   scheduleEl.innerHTML = '<div class="corner"></div>' + days.map(day => `<div class="day-head">${day}</div>`).join('');
   slots.forEach(time => {
-    scheduleEl.insertAdjacentHTML('beforeend', `<div class="time-label">${time}</div>`);
+    const hour = Number(time.slice(0, 2));
+    const evenClass = hour % 2 === 0 ? ' even-hour' : '';
+    scheduleEl.insertAdjacentHTML('beforeend', `<div class="time-label${evenClass}">${time}</div>`);
     days.forEach(day => {
       const count = namesFor(day, time).length;
       const selected = currentUser && (currentUser.availability?.[day] || []).includes(time);
-      scheduleEl.insertAdjacentHTML('beforeend', `<button class="slot${selected ? ' selected' : ''}" data-day="${day}" data-time="${time}" type="button" title="${day} ${time}"><span class="count">${count}</span></button>`);
+      const memberSelected = selectedMemberName && namesFor(day, time).includes(selectedMemberName);
+      scheduleEl.insertAdjacentHTML('beforeend', `<button class="slot${evenClass}${selected ? ' selected' : ''}${memberSelected ? ' member-highlight' : ''}" data-day="${day}" data-time="${time}" type="button" title="${day} ${time}"><span class="count">${count}</span></button>`);
     });
   });
 }
@@ -289,6 +293,26 @@ $('#memberDeleteList').addEventListener('click', async event => {
   } catch (error) {
     $('#adminMessage').style.color = '#b33c3c';
     $('#adminMessage').textContent = error.message;
+  }
+});
+
+document.addEventListener('click', event => {
+  const chip = event.target.closest('.name-chip[data-member]');
+  if (!chip) return;
+  const name = chip.dataset.member;
+  selectedMemberName = selectedMemberName === name ? null : name;
+  renderSchedule();
+  renderMembers();
+
+  const availableNames = $('#availableNames');
+  const unavailableNames = $('#unavailableNames');
+  if (!$('#timeDetails').hidden && availableNames && unavailableNames) {
+    const title = $('#detailTitle').textContent;
+    const match = title.match(/^(.+?) (\d{2}:\d{2})$/);
+    if (match) {
+      availableNames.innerHTML = chips(namesFor(match[1], match[2]));
+      unavailableNames.innerHTML = chips(users.map(user => user.name).filter(member => !namesFor(match[1], match[2]).includes(member)));
+    }
   }
 });
 

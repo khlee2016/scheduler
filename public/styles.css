@@ -31,6 +31,8 @@ h2 { margin:0; font-size:1.25rem; }
 .slot { position:relative; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line); background:white; cursor:pointer; }
 .slot:hover { background:#f0f5f2; }
 .slot.selected { background:var(--green-light); box-shadow:inset 0 0 0 2px var(--green); }
+.slot.even-hour, .time-label.even-hour { background:#f7f9f8; }
+.slot.even-hour.selected { background:var(--green-light); }
 .slot .count { position:absolute; right:7px; top:5px; min-width:20px; height:20px; border-radius:10px; display:grid; place-items:center; background:#edf1f0; color:var(--muted); font-size:.72rem; }
 .slot.selected .count { color:white; background:var(--green); }
 .best-panel { padding:20px; }
@@ -45,6 +47,8 @@ h2 { margin:0; font-size:1.25rem; }
 .details h3,.members h3 { margin:0 0 12px; color:var(--muted); font-size:.88rem; }
 .names { display:flex; flex-wrap:wrap; gap:8px; }
 .name-chip { padding:7px 10px; border-radius:999px; background:#edf1ef; font-size:.85rem; }
+.name-chip { border:0; cursor:pointer; }
+.name-chip.active-member { color:white; background:#27755a; box-shadow:0 0 0 2px #a9d3c2; }
 .members { margin-top:18px; padding:20px; }
 .member-grid { margin-top:16px; }
 .empty { color:var(--muted); font-size:.86rem; }
@@ -65,5 +69,7 @@ h2 { margin:0; font-size:1.25rem; }
 .member-delete-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:14px; }
 .member-delete-row { display:flex; justify-content:space-between; align-items:center; min-height:42px; padding:7px 8px 7px 12px; border:1px solid var(--line); border-radius:8px; background:white; }
 .delete-member-button { border:0; border-radius:7px; padding:7px 9px; color:#a94a4a; background:#f8eded; font-weight:800; cursor:pointer; }
+.slot.member-highlight { background:#ffe4a3 !important; box-shadow:inset 0 0 0 2px #d49b28; }
+.slot.member-highlight .count { color:#5f4600; background:#ffd873; }
 @media (max-width:850px) { .content-grid { grid-template-columns:1fr; } .best-panel { order:-1; } }
-@media (max-width:600px) { .add-member-row { grid-template-columns:1fr; } .member-delete-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .shell { padding:24px 12px 40px; } .topbar { align-items:flex-start; } .notice { align-items:flex-start; gap:12px; } .schedule-head { display:block; } .schedule-head p { margin-top:8px; } .participant-grid,.member-grid { grid-template-columns:1fr; } .admin-names { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) { .add-member-row { grid-template-columns:1fr; } .member-delete-list { grid-template-columns:repeat(2,minmax(0,1fr)); } .shell { padding:24px 12px 40px; } .topbar { align-items:flex-start; } .notice { align-items:flex-start; gap:12px; } .schedule-head { display:block; } .schedule-head p { margin-top:8px; } .participant-grid,.member-grid { grid-template-columns:1fr; } .admin-names { grid-template-columns:repeat(2,minmax(0,1fr)); } .schedule-panel { overflow-x:hidden; padding:10px; } .schedule { min-width:0; width:100%; grid-template-columns:48px repeat(6,minmax(0,1fr)); } .time-label { font-size:.68rem; } .slot { min-height:38px; } .slot .count { right:2px; top:3px; min-width:18px; height:18px; font-size:.65rem; } }

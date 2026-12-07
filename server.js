@@ -3,6 +3,7 @@ const session = require('express-session');
 const bcrypt = require('bcryptjs');
 const fs = require('fs');
 const path = require('path');
+const https = require('https');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -18,6 +19,17 @@ app.use(session({
   cookie: { maxAge: 7 * 24 * 60 * 60 * 1000 }
 }));
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Render에서 발급받은 본인의 공개 URL 입력
+const RENDER_URL = 'https://scheduler-i25o.onrender.com';
+// 4분마다 자기 자신에게 GET 요청 전송
+setInterval(() => {
+  https.get(RENDER_URL, (res) => {
+    console.log(`Self-ping status: ${res.statusCode}`);
+  }).on('error', (err) => {
+    console.error(`Self-ping error: ${err.message}`);
+  });
+}, 4 * 60 * 1000);
 
 function readUsers() {
   try { return JSON.parse(fs.readFileSync(USERS_FILE, 'utf8')); }
@@ -123,7 +135,7 @@ app.put('/api/password', async (req, res) => {
 
 const INITIAL_MEMBERS = [
   '이길흥', '김소연', '김영준', '박구만', '임원식', '신일훈', '조현우',
-  '윤재영', '김태희', '정성봉', '이태진', '김광호', '이귀현', '정재영'
+  '윤재영', '김태희', '정성봉', '이태진', '김광호', '이귀형', '정재영'
 ];
 
 async function ensureInitialMembers() {
