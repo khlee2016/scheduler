@@ -1,59 +1,92 @@
 [
   {
-    "id": "1796611800189-8ol0hh",
-    "name": "test",
-    "passwordHash": "$2b$10$7..hGoHwlrc35PLT01hpqeseF.nnylOxjnIvZvJFJStddlSdY6/Fq",
-    "availability": {
-      "월요일": [
-        "15:00",
-        "16:00"
-      ],
-      "화요일": [
-        "15:00",
-        "16:00"
-      ],
-      "수요일": [
-        "15:00",
-        "16:00"
-      ],
-      "목요일": [
-        "15:00",
-        "16:00"
-      ],
-      "금요일": [
-        "15:00",
-        "16:00"
-      ],
-      "토요일": [
-        "15:00",
-        "16:00"
-      ]
-    }
+    "id": "admin",
+    "name": "admin",
+    "passwordHash": "$2b$10$QvSS75MUVuG2PpOMeAE8LujlqyUnK1ieGEI.NH6jB/jfGFiUpGXHi",
+    "availability": {}
   },
   {
-    "id": "1796611840759-bvux54",
-    "name": "khlee",
-    "passwordHash": "$2b$10$TlpWb5oh5XEjtclCPcgcRu5RMWChfSpByVwyeUplR4.35c.4DcmUu",
-    "availability": {
-      "월요일": [
-        "15:00",
-        "14:00"
-      ],
-      "화요일": [
-        "14:00"
-      ],
-      "수요일": [
-        "14:00"
-      ],
-      "목요일": [
-        "14:00"
-      ],
-      "금요일": [
-        "14:00"
-      ],
-      "토요일": [
-        "14:00"
-      ]
-    }
+    "id": "member-김소연",
+    "name": "김소연",
+    "passwordHash": "$2b$10$9cXED/xSnVJb./aQKnA3R.0BTTFTHx1Bg2VRQefjgEOcwc00XIWj6",
+    "availability": {}
+  },
+  {
+    "id": "member-김영준",
+    "name": "김영준",
+    "passwordHash": "$2b$10$C8DXdFn/lgHt2g11s4LjPejbXvHzHOwTM.ixYm6CbFf25lNMOU/JC",
+    "availability": {}
+  },
+  {
+    "id": "member-박구만",
+    "name": "박구만",
+    "passwordHash": "$2b$10$QUltF3X1Jv06Gl8QdyFQce3hqQowJu3yjaRnseFxC7JGnbQEihLPu",
+    "availability": {}
+  },
+  {
+    "id": "member-임원식",
+    "name": "임원식",
+    "passwordHash": "$2b$10$yFH4NR1Ka/oTTogdn47/Fe91D6onvxWYBP69Bu5DooxV8Q6PPTKVW",
+    "availability": {}
+  },
+  {
+    "id": "member-신일훈",
+    "name": "신일훈",
+    "passwordHash": "$2b$10$4tOHTsVMhin3u52qhf6RAOrsWgjBf4qHvnnrpg1Abi43FeTmnWKom",
+    "availability": {}
+  },
+  {
+    "id": "member-조현우",
+    "name": "조현우",
+    "passwordHash": "$2b$10$a3DuuULV7jgn2alxTCMabeWekNxKgYXot6LXdCkwjbXXNJ75Kv8zO",
+    "availability": {}
+  },
+  {
+    "id": "member-윤재영",
+    "name": "윤재영",
+    "passwordHash": "$2b$10$SQ7Rt729f6JEmNJUrBKK5uxQbpKck49DYTmwERQuXOqgaVqBwEwei",
+    "availability": {}
+  },
+  {
+    "id": "member-김태희",
+    "name": "김태희",
+    "passwordHash": "$2b$10$8BiFgyCotygvM/4AJif/Ye6EB9d58ZVrrbDs0b7VaEBPY1KZuw7A6",
+    "availability": {}
+  },
+  {
+    "id": "member-정성봉",
+    "name": "정성봉",
+    "passwordHash": "$2b$10$X6vuGCDvEgWiHqVSsbZcl.52VgtNPPIT681kRiRiLkc2pIYmaME9.",
+    "availability": {}
+  },
+  {
+    "id": "member-이태진",
+    "name": "이태진",
+    "passwordHash": "$2b$10$mYUbCugNVnEfoXDOw8tjYe0zMPWcBP0VbJ/yBVOgxBxYuveDJW5t2",
+    "availability": {}
+  },
+  {
+    "id": "member-김광호",
+    "name": "김광호",
+    "passwordHash": "$2b$10$g2TTqrygeOxmLsv4BugEWON19hBtJLwZQJyrICdQnu0GYqPL8Pp5m",
+    "availability": {}
+  },
+  {
+    "id": "member-이귀형",
+    "name": "이귀형",
+    "passwordHash": "$2b$10$FPnPCRgBgq8XImVmMqKyBOIpPp.Iqtl4qu0oI/XKtC/MrNOuL.35K",
+    "availability": {}
+  },
+  {
+    "id": "member-정재영",
+    "name": "정재영",
+    "passwordHash": "$2b$10$Ta3F3Ne6efsfEBFv/..njOXpp2Jrsg7EaL6O/6scGr37mX11KgosO",
+    "availability": {}
+  },
+  {
+    "id": "member-이길흥",
+    "name": "이길흥",
+    "passwordHash": "$2b$10$QaSzpD7xMeNHoggjzNilxejJn8reMde3No2M.0jMMBdMC7IXi1l1S",
+    "availability": {}
   }
 ]

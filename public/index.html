@@ -65,6 +65,45 @@
         <div><h3>미참여자</h3><div id="nonParticipatingNames" class="names"></div></div>
       </div>
     </section>
+
+    <section class="login-card" id="passwordCard" hidden>
+      <button class="close" id="closePassword" type="button" aria-label="닫기">×</button>
+      <h2>비밀번호 변경</h2>
+      <form id="passwordForm">
+        <label>현재 비밀번호<input id="currentPasswordInput" type="password" autocomplete="current-password" required></label>
+        <label>새 비밀번호<input id="newPasswordInput" type="password" minlength="4" autocomplete="new-password" required></label>
+        <label>새 비밀번호 확인<input id="confirmPasswordInput" type="password" minlength="4" autocomplete="new-password" required></label>
+        <p class="form-message" id="passwordMessage"></p>
+        <button class="primary" type="submit">비밀번호 변경</button>
+      </form>
+    </section>
+
+    <section class="admin-panel" id="adminPanel" hidden>
+      <div>
+        <p class="eyebrow">관리자 도구</p>
+        <h2>스케줄 관리</h2>
+      </div>
+      <button class="danger-button" id="resetSchedule" type="button">전체 스케줄 초기화</button>
+      <div class="admin-member-editor">
+        <h3>이용자 관리</h3>
+        <form id="addMemberForm" class="add-member-row">
+          <label>이름<input id="addMemberName" maxlength="20" required></label>
+          <label>비밀번호<input id="addMemberPassword" type="password" minlength="4" value="1234" required></label>
+          <button class="primary" type="submit">이용자 추가</button>
+        </form>
+        <div id="memberDeleteList" class="member-delete-list"></div>
+      </div>
+      <div class="admin-time-editor">
+        <h3>특정 시간 참여자 수정</h3>
+        <div class="editor-row">
+          <label>요일<select id="adminDay"></select></label>
+          <label>시간<select id="adminTime"></select></label>
+        </div>
+        <div id="adminNames" class="admin-names"></div>
+        <p class="form-message" id="adminMessage"></p>
+        <button class="primary" id="saveAdminTime" type="button">선택한 시간 저장</button>
+      </div>
+    </section>
   </main>
   <script src="app.js"></script>
 </body>

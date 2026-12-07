@@ -94,6 +94,7 @@ async function load() {
   users = schedule.users;
   currentUser = me.user;
   renderAuth();
+  renderAdmin();
   renderSchedule();
   renderTopTimes();
   renderMembers();
@@ -102,7 +103,11 @@ async function load() {
 function renderAuth() {
   if (currentUser) {
     $('#loginNotice').hidden = true;
-    $('#authArea').innerHTML = `<span><strong>${escapeHtml(currentUser.name)}</strong> 님</span><button class="outline" id="logoutButton" type="button">로그아웃</button>`;
+    $('#authArea').innerHTML = `<span><strong>${escapeHtml(currentUser.name)}</strong> 님</span><button class="outline" id="passwordButton" type="button">비밀번호 변경</button><button class="outline" id="logoutButton" type="button">로그아웃</button>`;
+    $('#passwordButton').addEventListener('click', () => {
+      $('#passwordCard').hidden = false;
+      $('#passwordMessage').textContent = '';
+    });
     $('#logoutButton').addEventListener('click', async () => {
       await api('/api/logout', { method:'POST', body:'{}' });
       currentUser = null;
@@ -118,6 +123,7 @@ function renderAuth() {
 $('#openAuth').addEventListener('click', () => $('#loginCard').hidden = false);
 $('#closeAuth').addEventListener('click', () => $('#loginCard').hidden = true);
 $('#closeDetails').addEventListener('click', () => $('#timeDetails').hidden = true);
+$('#closePassword').addEventListener('click', () => $('#passwordCard').hidden = true);
 
 let isRegister = false;
 $('#toggleAuth').addEventListener('click', () => {
@@ -143,6 +149,32 @@ $('#authForm').addEventListener('submit', async event => {
   } catch (error) { $('#formMessage').textContent = error.message; }
 });
 
+$('#passwordForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  $('#passwordMessage').textContent = '';
+  const newPassword = $('#newPasswordInput').value;
+  const confirmPassword = $('#confirmPasswordInput').value;
+  if (newPassword !== confirmPassword) {
+    $('#passwordMessage').textContent = '새 비밀번호가 일치하지 않습니다.';
+    return;
+  }
+  try {
+    const data = await api('/api/password', {
+      method:'PUT',
+      body: JSON.stringify({
+        currentPassword: $('#currentPasswordInput').value,
+        newPassword
+      })
+    });
+    $('#passwordMessage').style.color = '#27755a';
+    $('#passwordMessage').textContent = data.message;
+    $('#passwordForm').reset();
+  } catch (error) {
+    $('#passwordMessage').style.color = '#b33c3c';
+    $('#passwordMessage').textContent = error.message;
+  }
+});
+
 scheduleEl.addEventListener('click', async event => {
   const slot = event.target.closest('.slot');
   if (!slot) return;
@@ -158,6 +190,106 @@ scheduleEl.addEventListener('click', async event => {
     await load();
     showDetails(slot.dataset.day, slot.dataset.time);
   } catch (error) { alert(error.message); }
+});
+
+function renderAdmin() {
+  const panel = $('#adminPanel');
+  if (!currentUser || currentUser.id !== 'admin') {
+    panel.hidden = true;
+    return;
+  }
+  panel.hidden = false;
+  $('#adminDay').innerHTML = days.map(day => `<option value="${day}">${day}</option>`).join('');
+  $('#adminTime').innerHTML = timeSlots().map(time => `<option value="${time}">${time}</option>`).join('');
+  renderAdminNames();
+  renderMemberDeleteList();
+}
+
+function renderAdminNames() {
+  const day = $('#adminDay').value;
+  const time = $('#adminTime').value;
+  const selected = new Set(namesFor(day, time));
+  $('#adminNames').innerHTML = users.map(user => `
+    <label class="admin-name">
+      <input type="checkbox" value="${escapeHtml(user.name)}" ${selected.has(user.name) ? 'checked' : ''}>
+      ${escapeHtml(user.name)}
+    </label>`).join('');
+}
+
+function renderMemberDeleteList() {
+  $('#memberDeleteList').innerHTML = users.map(user => `
+    <div class="member-delete-row">
+      <span>${escapeHtml(user.name)}</span>
+      <button class="delete-member-button" type="button" data-id="${escapeHtml(user.id)}">삭제</button>
+    </div>`).join('');
+}
+
+$('#resetSchedule').addEventListener('click', async () => {
+  if (!confirm('전체 스케줄을 초기화하시겠습니까?')) return;
+  try {
+    const data = await api('/api/admin/reset', { method:'POST', body:'{}' });
+    $('#adminMessage').style.color = '#27755a';
+    $('#adminMessage').textContent = data.message;
+    await load();
+  } catch (error) {
+    $('#adminMessage').style.color = '#b33c3c';
+    $('#adminMessage').textContent = error.message;
+  }
+});
+
+$('#adminDay').addEventListener('change', renderAdminNames);
+$('#adminTime').addEventListener('change', renderAdminNames);
+
+$('#saveAdminTime').addEventListener('click', async () => {
+  const names = [...document.querySelectorAll('#adminNames input:checked')].map(input => input.value);
+  try {
+    const data = await api('/api/admin/availability', {
+      method:'PUT',
+      body: JSON.stringify({ day:$('#adminDay').value, time:$('#adminTime').value, names })
+    });
+    $('#adminMessage').style.color = '#27755a';
+    $('#adminMessage').textContent = data.message;
+    await load();
+  } catch (error) {
+    $('#adminMessage').style.color = '#b33c3c';
+    $('#adminMessage').textContent = error.message;
+  }
+});
+
+$('#addMemberForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    const data = await api('/api/admin/users', {
+      method:'POST',
+      body: JSON.stringify({
+        name: $('#addMemberName').value,
+        password: $('#addMemberPassword').value
+      })
+    });
+    $('#adminMessage').style.color = '#27755a';
+    $('#adminMessage').textContent = data.message;
+    $('#addMemberForm').reset();
+    $('#addMemberPassword').value = '1234';
+    await load();
+  } catch (error) {
+    $('#adminMessage').style.color = '#b33c3c';
+    $('#adminMessage').textContent = error.message;
+  }
+});
+
+$('#memberDeleteList').addEventListener('click', async event => {
+  const button = event.target.closest('.delete-member-button');
+  if (!button) return;
+  if (!confirm('이 이용자를 삭제하시겠습니까?')) return;
+  try {
+    const data = await api('/api/admin/users/' + encodeURIComponent(button.dataset.id), { method:'DELETE' });
+    $('#adminMessage').style.color = '#27755a';
+    $('#adminMessage').textContent = data.message;
+    await load();
+  } catch (error) {
+    $('#adminMessage').style.color = '#b33c3c';
+    $('#adminMessage').textContent = error.message;
+  }
 });
 
 load().catch(error => alert(error.message));
